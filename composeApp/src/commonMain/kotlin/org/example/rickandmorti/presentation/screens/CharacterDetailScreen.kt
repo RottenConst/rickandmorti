@@ -207,6 +207,7 @@ fun CharacterDetailScreen(
                                     episode = episode,
                                     isFavorite = false,
                                     onToggleFavorite = {},
+                                    characters = episode.characters,
                                     onClick = { component.onEpisodeClicked(episode) }
                                 )
                             }

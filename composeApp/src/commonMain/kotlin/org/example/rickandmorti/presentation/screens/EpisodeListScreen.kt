@@ -1,58 +1,44 @@
 package org.example.rickandmorti.presentation.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import compose.icons.TablerIcons
-import compose.icons.tablericons.Heart
-import compose.icons.tablericons.HeartBroken
-import compose.icons.tablericons.Search
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import org.example.rickandmorti.presentation.navigation.DefaultEpisodeListComponent
 import org.example.rickandmorti.presentation.navigation.EpisodeListComponent
 import org.example.rickandmorti.presentation.screens.items.ItemEpisode
+import org.example.rickandmorti.presentation.screens.items.SearchPortalBar
 import org.example.rickandmorti.util.Logger
 import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun EpisodeListScreen(
-    component: EpisodeListComponent,
-    modifier: Modifier = Modifier
+    component: EpisodeListComponent
 ) {
     var query by remember { mutableStateOf("") }
     val debouncedQuery = remember { mutableStateOf("") }
@@ -64,6 +50,8 @@ fun EpisodeListScreen(
 
     val listState = rememberLazyGridState()
     var loadingMore by remember { mutableStateOf(false) }
+
+    val characterCache = remember { mutableStateMapOf<Int, List<String>>() }
 
     LaunchedEffect(query) {
         launch {
@@ -80,7 +68,8 @@ fun EpisodeListScreen(
     val shouldLoadMore = remember {
         derivedStateOf {
             val totalItems = listState.layoutInfo.totalItemsCount
-            val lastVisibilityItemIndex = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            val lastVisibilityItemIndex =
+                listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
             !loadingMore && hasMorePages && totalItems > 0 && lastVisibilityItemIndex >= totalItems - 5
         }
     }
@@ -92,7 +81,7 @@ fun EpisodeListScreen(
                 if (loadMore) {
                     Logger.log("Episode list: Scrolled near end, loading more...")
                     loadingMore = true
-                    component.loadNextPage( debouncedQuery.value.takeIf { it.isNotBlank() })
+                    component.loadNextPage(debouncedQuery.value.takeIf { it.isNotBlank() })
                 }
             }
     }
@@ -103,60 +92,31 @@ fun EpisodeListScreen(
         }
     }
 
-    Column(
-        modifier = modifier.fillMaxSize()
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            TextField(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = { Text("Search...") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = TablerIcons.Search,
-                        contentDescription = "Search",
-                        tint = LocalContentColor.current.copy(alpha = 0.5f)
-                    )
-                },
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(32.dp),
-                colors = TextFieldDefaults.colors(
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent
-                )
-            )
-
-            Box(
-                modifier = Modifier
-                    .weight(0.2f)
-                    .height(68.dp)
-                    .padding(8.dp)
-                    .background(
-                        color = if (isFavoritesOnly) Color(0xFFFFEBEE) else Color(0xFFE4DEE7),
-                        shape = RoundedCornerShape(32.dp)
-                    )
-                    .clickable {
-                        (component as? DefaultEpisodeListComponent)?.toggleFavoriteOnly()
-                    }
-                    .padding(8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (isFavoritesOnly) TablerIcons.Heart else TablerIcons.HeartBroken,
-                    contentDescription = if (isFavoritesOnly) "Show all" else "Show favorites only",
-                    tint = if (isFavoritesOnly) Color.Red else LocalContentColor.current.copy(alpha = 0.7f),
-                    modifier = Modifier.size(24.dp)
-                )
-            }
+    BoxWithConstraints {
+        val minSize = when {
+            maxWidth < 600.dp -> 170.dp
+            maxWidth < 840.dp -> 220.dp
+            else -> 280.dp
         }
 
         LazyVerticalGrid(
             state = listState,
-            columns = GridCells.Adaptive(minSize = 164.dp)
+            columns = GridCells.Adaptive(minSize = minSize),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                bottom = 96.dp
+            ),
         ) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                SearchPortalBar(
+                    query = query,
+                    onQueryChange = { query = it }
+                )
+            }
+
             if (state.isEmpty() && !loadingMore) {
                 item {
                     Text(
@@ -170,12 +130,23 @@ fun EpisodeListScreen(
                 }
             }
 
-            items(state) { episode ->
+            items(state, key = { it.id }) { episode ->
+                val shuffledCharacters = remember {
+                    characterCache.getOrPut(episode.id) {
+                        episode.characters.shuffled().take(4)
+                    }
+                }
+
+                shuffledCharacters.forEach { char ->
+                    Logger.log("Episode ${episode.id} Random Character ${char}")
+                }
+
                 ItemEpisode(
                     episode = episode,
                     isFavorite = favorites.contains(episode.id),
                     onToggleFavorite = { component.toggleFavorite(it) },
-                    onClick = { component.onEpisodeClicked(episode)}
+                    characters = shuffledCharacters,
+                    onClick = { component.onEpisodeClicked(episode) }
                 )
             }
 
@@ -189,7 +160,7 @@ fun EpisodeListScreen(
                     )
                 }
             }
-            
+
             if (isFavoritesOnly && isLoadingFavorites && state.isEmpty()) {
                 item {
                     CircularProgressIndicator(
