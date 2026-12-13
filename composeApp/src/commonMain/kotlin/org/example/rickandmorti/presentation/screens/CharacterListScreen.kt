@@ -35,10 +35,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import org.example.rickandmorti.presentation.navigation.CharacterListComponent
 import org.example.rickandmorti.presentation.screens.items.CharacterFilter
 import org.example.rickandmorti.presentation.screens.items.CharacterFilters
-import org.example.rickandmorti.presentation.screens.items.HeroHeaderCollapse
+import org.example.rickandmorti.presentation.screens.elements.HeroHeaderCollapse
 import org.example.rickandmorti.presentation.screens.items.ItemCharacter
-import org.example.rickandmorti.presentation.screens.items.PortalIndicator
-import org.example.rickandmorti.presentation.screens.items.SearchPortalBar
+import org.example.rickandmorti.presentation.screens.elements.PortalIndicator
+import org.example.rickandmorti.presentation.screens.elements.SearchPortalBar
 import org.example.rickandmorti.util.Logger
 import kotlin.time.Duration.Companion.milliseconds
 

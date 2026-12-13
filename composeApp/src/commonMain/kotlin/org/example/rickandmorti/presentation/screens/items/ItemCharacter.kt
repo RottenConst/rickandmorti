@@ -1,19 +1,15 @@
 package org.example.rickandmorti.presentation.screens.items
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,20 +21,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
 import compose.icons.TablerIcons
 import compose.icons.tablericons.Heart
 import org.example.rickandmorti.domain.model.Character
 import org.example.rickandmorti.domain.model.LocationInfo
 import org.example.rickandmorti.domain.model.Origin
+import org.example.rickandmorti.presentation.screens.elements.InfoChip
+import org.example.rickandmorti.presentation.screens.elements.PortalAvatar
+import org.example.rickandmorti.presentation.screens.elements.StatusChip
 
 @Composable
 fun ItemCharacter(
@@ -97,102 +92,13 @@ fun ItemCharacter(
                     )
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StatusChip(status = character.status)
+                        StatusChip(status = character.status, textStyle = MaterialTheme.typography.labelSmall)
                         InfoChip(character.species)
                     }
                 }
 
             }
         }
-    }
-}
-
-@Composable
-private fun PortalAvatar(
-    imageUrl: String,
-    modifier: Modifier = Modifier,
-    size: Dp
-) {
-    Box(
-        modifier = modifier.size(size).padding(top = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-
-        PortalIndicator(
-            modifier = Modifier.fillMaxSize(),
-            isAnimated = false
-        )
-
-        AsyncImage(
-            model = imageUrl,
-            contentDescription = null,
-            modifier = Modifier
-                .size(size * 0.78f)
-                .clip(CircleShape),
-            contentScale = ContentScale.Crop
-        )
-    }
-}
-
-@Composable
-private fun StatusChip(status: String) {
-
-    val color =
-        when (status) {
-            "Alive" -> Color(0xFF4CAF50)
-            "Dead" -> Color(0xFFF44336)
-            else -> Color.Gray
-        }
-
-    Surface(
-        color = color.copy(alpha = .15f),
-        shape = RoundedCornerShape(50)
-    ) {
-        Row(
-            modifier = Modifier.padding(
-                horizontal = 8.dp,
-                vertical = 4.dp
-            ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .background(
-                        color,
-                        CircleShape
-                    )
-            )
-
-            Spacer(Modifier.width(6.dp))
-
-            Text(
-                text = status,
-                color = color,
-                style = MaterialTheme.typography.labelSmall
-            )
-        }
-    }
-}
-
-@Composable
-private fun InfoChip(
-    text: String
-) {
-    Surface(
-        color = Color(0xFF2B3138),
-        shape = RoundedCornerShape(50)
-    ) {
-        Text(
-            text = text,
-            modifier = Modifier.padding(
-                horizontal = 8.dp,
-                vertical = 4.dp
-            ),
-            color = Color(0xFFCFD8DC),
-            style = MaterialTheme.typography.labelSmall
-        )
     }
 }
 

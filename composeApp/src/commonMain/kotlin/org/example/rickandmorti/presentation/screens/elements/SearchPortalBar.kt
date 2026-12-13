@@ -1,4 +1,4 @@
-package org.example.rickandmorti.presentation.screens.items
+package org.example.rickandmorti.presentation.screens.elements
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
