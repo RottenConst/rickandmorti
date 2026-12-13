@@ -31,18 +31,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import coil3.compose.LocalPlatformContext
-import coil3.request.ImageRequest
-import coil3.request.crossfade
 import compose.icons.TablerIcons
 import compose.icons.tablericons.Heart
 import org.example.rickandmorti.domain.model.Episode
+import org.example.rickandmorti.presentation.screens.elements.EpisodeHeroCollage
+import org.example.rickandmorti.util.episodeGetSeasonColor
 
 @Composable
 fun ItemEpisode(
@@ -55,7 +52,7 @@ fun ItemEpisode(
 ) {
 
     val seasonColor = remember(episode.episode) {
-        seasonColor(episode.episode)
+        episodeGetSeasonColor(episode.episode)
     }
 
     Card(
@@ -130,99 +127,13 @@ fun ItemEpisode(
     }
 
 @Composable
-private fun PreviewImage(
-    imageUrl: String?,
-    modifier: Modifier = Modifier
-) {
-
-    AsyncImage(
-        model = ImageRequest.Builder(
-            LocalPlatformContext.current
-        )
-            .data(imageUrl)
-            .crossfade(true)
-            .build(),
-        contentDescription = null,
-        modifier = modifier,
-        contentScale = ContentScale.Crop,
-    )
-}
-
-@Composable
-fun EpisodeCollage(
-    images: List<String>,
-    modifier: Modifier = Modifier
-) {
-
-    Box(
-        modifier = modifier
-    ) {
-
-        Column(
-            modifier = Modifier.fillMaxSize()
-        ) {
-
-            Row(
-                modifier = Modifier.weight(1f)
-            ) {
-
-                PreviewImage(
-                    imageUrl = images.getOrNull(0),
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-
-                Spacer(
-                    Modifier.width(1.dp)
-                )
-
-                PreviewImage(
-                    imageUrl = images.getOrNull(1),
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-            }
-
-            Spacer(
-                Modifier.height(1.dp)
-            )
-
-            Row(
-                modifier = Modifier.weight(1f)
-            ) {
-
-                PreviewImage(
-                    imageUrl = images.getOrNull(2),
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-
-                Spacer(
-                    Modifier.width(1.dp)
-                )
-
-                PreviewImage(
-                    imageUrl = images.getOrNull(3),
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                )
-            }
-        }
-    }
-}
-
-@Composable
 private fun TvScreen(
     characters: List<String>,
     seasonColor: Color
 ) {
 
     val avatarUrls = remember(characters) {
-        characters.map { charUrl -> "https://rickandmortyapi.com/api/character/avatar/${charUrl.split("/").last()}.jpeg" }.take(4)
+        characters.map { charUrl -> "https://rickandmortyapi.com/api/character/avatar/${charUrl.split("/").last()}.jpeg" }
     }
 
     Box(
@@ -236,7 +147,7 @@ private fun TvScreen(
             )
     ) {
 
-        EpisodeCollage(avatarUrls)
+        EpisodeHeroCollage(avatarUrls)
 
         Box(
             modifier = Modifier
@@ -297,25 +208,7 @@ private fun CrtOverlay() {
     }
 }
 
-private fun seasonColor(
-    episodeCode: String
-): Color {
-    val season =
-        episodeCode
-            .substringAfter("S")
-            .substringBefore("E")
-            .toIntOrNull() ?: 1
-    return when (season) {
-            1 -> Color(0xFF76FF03)
-            2 -> Color(0xFF00E5FF)
-            3 -> Color(0xFF7C4DFF)
-            4 -> Color(0xFFFF9100)
-            5 -> Color(0xFF2979FF)
-            6 -> Color(0xFFFF4081)
-            7 -> Color(0xFFFFEA00)
-        else -> Color(0xFF76FF03)
-    }
-}
+
 
 
 @Preview

@@ -7,6 +7,7 @@ import com.arkivanov.essenty.lifecycle.doOnDestroy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import org.example.rickandmorti.FavoritesStore
@@ -35,6 +36,8 @@ class DefaultDetailEpisodeComponent(
 
     private val _favorites = MutableValue<Set<Int>>(emptySet())
     override val favorites: Value<Set<Int>> = _favorites
+
+    override val favoritesCharacters: Flow<Set<Int>> = favoritesStore.favoritesCharactersFlow
 
     private val _isCharactersLoaded = MutableValue(true)
     override val isCharactersLoading: Value<Boolean> = _isCharactersLoaded
@@ -90,6 +93,14 @@ class DefaultDetailEpisodeComponent(
             favoritesStore.removeFavoriteEpisode(episode.id)
         } else {
             favoritesStore.addFavoriteEpisode(episode.id)
+        }
+    }
+
+    override fun toggleFavoriteCharacter(character: Character) {
+        if (favoritesStore.isFavoriteCharacter(character.id)) {
+            favoritesStore.removeFavoriteCharacter(character.id)
+        } else {
+            favoritesStore.addFavoriteCharacter(character.id)
         }
     }
 

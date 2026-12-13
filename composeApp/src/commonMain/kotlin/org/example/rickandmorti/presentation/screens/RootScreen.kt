@@ -154,7 +154,7 @@ fun RootScreen(
         ) { child ->
             when (val instance = child.instance) {
                 is RootComponent.Child.DetailCharacter -> CharacterDetailScreen(component = instance.component, gridState = listState)
-                is RootComponent.Child.DetailEpisode -> EpisodeDetailScreen(component = instance.component)
+                is RootComponent.Child.DetailEpisode -> EpisodeDetailScreen(component = instance.component, gridState = listState)
                 is RootComponent.Child.Characters -> CharacterListScreen(component = instance.component)
                 is RootComponent.Child.Favorites -> CharacterListScreen(component = instance.component)
                 is RootComponent.Child.Episodes -> EpisodeListScreen(component = instance.component)
