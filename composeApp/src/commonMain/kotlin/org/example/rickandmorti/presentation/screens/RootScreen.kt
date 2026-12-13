@@ -13,14 +13,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -34,7 +31,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkivanov.decompose.extensions.compose.stack.Children
@@ -42,21 +38,17 @@ import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
 import compose.icons.TablerIcons
-import compose.icons.tablericons.ArrowLeft
-import compose.icons.tablericons.Heart
 import compose.icons.tablericons.Home
 import compose.icons.tablericons.List
 import compose.icons.tablericons.Map
 import org.example.rickandmorti.presentation.navigation.RootComponent
+import org.example.rickandmorti.presentation.screens.items.CharacterDetailsTopBar
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RootScreen(
     component: RootComponent,
 ) {
     val activeTab by component.activeTab.subscribeAsState()
-    val canGoBack by component.canGoBack.subscribeAsState()
-
     val child by component.stack.subscribeAsState()
     val activeChild = child.active.instance
 
@@ -79,87 +71,69 @@ fun RootScreen(
         }
     }
 
+    val listState = rememberLazyGridState()
+    val collapseThresholdPx = remember { 180f }
+
+    val collapsed by remember {
+        derivedStateOf {
+            listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset.toFloat() > collapseThresholdPx
+        }
+    }
+
+    val characterFavorites = (activeChild as? RootComponent.Child.DetailCharacter)
+        ?.component?.favorites
+        ?.subscribeAsState()
+    val episodeFavorites = (activeChild as? RootComponent.Child.DetailEpisode)
+        ?.component?.favorites
+        ?.subscribeAsState()
+    val locationFavorites = (activeChild as? RootComponent.Child.DetailLocation)
+        ?.component?.favorites
+        ?.subscribeAsState()
+
+    val isFavorite by remember(activeChild) {
+        derivedStateOf {
+            when (activeChild) {
+                is RootComponent.Child.DetailCharacter ->
+                    characterFavorites?.value?.contains(activeChild.component.character.value.id) == true
+
+                is RootComponent.Child.DetailEpisode ->
+                    episodeFavorites?.value?.contains(activeChild.component.episode.value.id) == true
+
+                is RootComponent.Child.DetailLocation ->
+                    locationFavorites?.value?.contains(activeChild.component.location.value.id) == true
+
+                else -> false
+            }
+        }
+    }
+
     Scaffold(
         containerColor = Color(0xFF020808),
         topBar = {
             if (isDetailScreen) {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = titleText,
-                            modifier = Modifier.fillMaxWidth(),
-                            textAlign = TextAlign.Center
-                        )
-                    },
-                    navigationIcon = {
-                        if (canGoBack) {
-                            IconButton(onClick = { component.goBack() }) {
-                                Icon(
-                                    imageVector = TablerIcons.ArrowLeft,
-                                    contentDescription = "Back"
-                                )
-                            }
-                        }
-                    },
-                    actions = {
-                        // Показываем сердце только если активен Detail
+                CharacterDetailsTopBar(
+                    title = titleText,
+                    collapsed = collapsed,
+                    isFavorite = isFavorite,
+                    onBackClick = { component.goBack() },
+                    onFavoriteClick = {
                         when (activeChild) {
                             is RootComponent.Child.DetailCharacter -> {
                                 val character = activeChild.component.character.value
-                                val favorites by activeChild.component.favorites.subscribeAsState()
-                                val isFavorite = favorites.contains(character.id)
-
-                                IconButton(
-                                    onClick = { activeChild.component.toggleFavorite(character) }
-                                ) {
-                                    Icon(
-                                        imageVector = TablerIcons.Heart,
-                                        contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                                        tint = if (isFavorite) Color.Red else LocalContentColor.current.copy(
-                                            alpha = 0.5f
-                                        )
-                                    )
-                                }
+                                activeChild.component.toggleFavorite(character)
                             }
 
                             is RootComponent.Child.DetailEpisode -> {
                                 val episode = activeChild.component.episode.value
-                                val favorites by activeChild.component.favorites.subscribeAsState()
-                                val isFavorite = favorites.contains(episode.id)
-
-                                IconButton(
-                                    onClick = { activeChild.component.toggleFavorite(episode) }
-                                ) {
-                                    Icon(
-                                        imageVector = TablerIcons.Heart,
-                                        contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                                        tint = if (isFavorite) Color.Red else LocalContentColor.current.copy(
-                                            alpha = 0.5f
-                                        )
-                                    )
-                                }
+                                activeChild.component.toggleFavorite(episode)
                             }
 
                             is RootComponent.Child.DetailLocation -> {
                                 val location = activeChild.component.location.value
-                                val favorites by activeChild.component.favorites.subscribeAsState()
-                                val isFavorite = favorites.contains(location.id)
-
-                                IconButton(
-                                    onClick = { activeChild.component.toggleFavorite(location) }
-                                ) {
-                                    Icon(
-                                        imageVector = TablerIcons.Heart,
-                                        contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
-                                        tint = if (isFavorite) Color.Red else LocalContentColor.current.copy(
-                                            alpha = 0.5f
-                                        )
-                                    )
-                                }
+                                activeChild.component.toggleFavorite(location)
                             }
-
                         }
-                    }
+                    },
                 )
             }
         },
@@ -179,7 +153,7 @@ fun RootScreen(
             animation = stackAnimation(slide())
         ) { child ->
             when (val instance = child.instance) {
-                is RootComponent.Child.DetailCharacter -> CharacterDetailScreen(component = instance.component)
+                is RootComponent.Child.DetailCharacter -> CharacterDetailScreen(component = instance.component, gridState = listState)
                 is RootComponent.Child.DetailEpisode -> EpisodeDetailScreen(component = instance.component)
                 is RootComponent.Child.Characters -> CharacterListScreen(component = instance.component)
                 is RootComponent.Child.Favorites -> CharacterListScreen(component = instance.component)
@@ -201,7 +175,6 @@ private fun CustomBottomBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-//            .height(68.dp)
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically

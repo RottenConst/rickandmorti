@@ -42,9 +42,11 @@ interface DetailCharacterComponent {
     val episodes: Value<List<Episode>>
     val isEpisodeLoading: Value<Boolean>
     val favorites: Value<Set<Int>>
+    val favoritesEpisodes: Flow<Set<Int>>
     fun onEpisodeClicked(episode: Episode)
     fun onLocationClicked(locationUrl: String)
     fun toggleFavorite(character: Character)
+    fun toggleFavoriteEpisode(episode: Episode)
     fun onBackPressed()
 }
 

@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -19,7 +20,6 @@ import org.example.rickandmorti.presentation.CharacterViewModel
 import org.example.rickandmorti.presentation.uistate.UiStateEpisode
 import org.example.rickandmorti.util.Logger
 import org.koin.core.component.KoinComponent
-import kotlin.collections.emptySet
 
 class DefaultDetailCharacterComponent(
     componentContext: ComponentContext,
@@ -40,6 +40,8 @@ class DefaultDetailCharacterComponent(
     override val isEpisodeLoading: Value<Boolean> = _isEpisodeLoading
     private val _favorites = MutableValue<Set<Int>>(emptySet())
     override val favorites: Value<Set<Int>> = _favorites
+
+    override val favoritesEpisodes: Flow<Set<Int>> = favoritesStore.favoritesEpisodesFlow
 
     private val scope = CoroutineScope(SupervisorJob())
     private val clickScope = CoroutineScope(SupervisorJob() + Main)
@@ -100,6 +102,14 @@ class DefaultDetailCharacterComponent(
             favoritesStore.removeFavoriteCharacter(character.id)
         } else {
             favoritesStore.addFavoriteCharacter(character.id)
+        }
+    }
+
+    override fun toggleFavoriteEpisode(episode: Episode) {
+        if (favoritesStore.isFavoriteEpisode(episode.id)) {
+            favoritesStore.removeFavoriteEpisode(episode.id)
+        } else {
+            favoritesStore.addFavoriteEpisode(episode.id)
         }
     }
 

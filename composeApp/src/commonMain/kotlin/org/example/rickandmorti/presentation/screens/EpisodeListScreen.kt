@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.example.rickandmorti.presentation.navigation.EpisodeListComponent
 import org.example.rickandmorti.presentation.screens.items.ItemEpisode
-import org.example.rickandmorti.presentation.screens.items.SearchPortalBar
+import org.example.rickandmorti.presentation.screens.elements.SearchPortalBar
 import org.example.rickandmorti.util.Logger
 import kotlin.time.Duration.Companion.milliseconds
 
