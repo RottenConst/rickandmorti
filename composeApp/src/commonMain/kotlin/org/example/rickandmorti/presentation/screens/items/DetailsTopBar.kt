@@ -7,11 +7,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -22,10 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import compose.icons.TablerIcons
-import compose.icons.tablericons.ArrowLeft
-import compose.icons.tablericons.Heart
 
 @Composable
 fun CharacterDetailsTopBar(
@@ -56,7 +59,7 @@ fun CharacterDetailsTopBar(
                 onClick = onBackClick
             ) {
                 Icon(
-                    imageVector = TablerIcons.ArrowLeft,
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = null,
                     tint = Color.White
                 )
@@ -81,7 +84,10 @@ fun CharacterDetailsTopBar(
                 onClick = onFavoriteClick
             ) {
                 Icon(
-                    imageVector = TablerIcons.Heart,
+                    imageVector = if (isFavorite)
+                        Icons.Filled.Favorite
+                    else
+                        Icons.Filled.FavoriteBorder,
                     contentDescription = null,
                     tint =
                         if (isFavorite)
@@ -118,5 +124,95 @@ private fun TopBarButton(
         ) {
             content()
         }
+    }
+}
+
+@Preview(name = "Collapsed - Not Favorite")
+@Composable
+private fun CharacterDetailsTopBarPreviewCollapsedNotFavorite() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A1A2E))
+    ) {
+        CharacterDetailsTopBar(
+            title = "Rick Sanchez",
+            collapsed = true,
+            isFavorite = false,
+            onBackClick = {},
+            onFavoriteClick = {}
+        )
+    }
+}
+
+@Preview(name = "Collapsed - Favorite")
+@Composable
+private fun CharacterDetailsTopBarPreviewCollapsedFavorite() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A1A2E))
+    ) {
+        CharacterDetailsTopBar(
+            title = "Morty Smith",
+            collapsed = true,
+            isFavorite = true,
+            onBackClick = {},
+            onFavoriteClick = {}
+        )
+    }
+}
+
+@Preview(name = "Expanded - Not Favorite")
+@Composable
+private fun CharacterDetailsTopBarPreviewExpandedNotFavorite() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A1A2E))
+    ) {
+        CharacterDetailsTopBar(
+            title = "Summer Smith",
+            collapsed = false,
+            isFavorite = false,
+            onBackClick = {},
+            onFavoriteClick = {}
+        )
+    }
+}
+
+@Preview(name = "Expanded - Favorite")
+@Composable
+private fun CharacterDetailsTopBarPreviewExpandedFavorite() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A1A2E))
+    ) {
+        CharacterDetailsTopBar(
+            title = "Beth Smith",
+            collapsed = false,
+            isFavorite = true,
+            onBackClick = {},
+            onFavoriteClick = {}
+        )
+    }
+}
+
+@Preview(name = "Long Title")
+@Composable
+private fun CharacterDetailsTopBarPreviewLongTitle() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF1A1A2E))
+    ) {
+        CharacterDetailsTopBar(
+            title = "Rick Sanchez - Galactic Federation Agent",
+            collapsed = true,
+            isFavorite = false,
+            onBackClick = {},
+            onFavoriteClick = {}
+        )
     }
 }

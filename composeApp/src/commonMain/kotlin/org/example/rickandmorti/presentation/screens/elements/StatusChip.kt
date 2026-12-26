@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LocalTextStyle
@@ -17,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -58,5 +60,35 @@ fun StatusChip(status: String, textStyle: TextStyle = LocalTextStyle.current) {
                 style = textStyle
             )
         }
+    }
+}
+
+@Preview(name = "Status Chip - Alive")
+@Composable
+private fun StatusChipPreviewAlive() {
+    Box(
+        modifier = Modifier.wrapContentSize().background(Color(0xFF0D0D1A))
+    ) {
+        StatusChip(status = "Alive")
+    }
+}
+
+@Preview(name = "Status Chip - Dead")
+@Composable
+private fun StatusChipPreviewDead() {
+    Box(
+        modifier = Modifier.wrapContentSize().background(Color(0xFF0D0D1A))
+    ) {
+        StatusChip(status = "Dead")
+    }
+}
+
+@Preview(name = "Status Chip - Unknown")
+@Composable
+private fun StatusChipPreviewUnknown() {
+    Box(
+        modifier = Modifier.wrapContentSize().background(Color(0xFF0D0D1A))
+    ) {
+        StatusChip(status = "Unknown")
     }
 }

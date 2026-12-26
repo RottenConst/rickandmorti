@@ -54,7 +54,7 @@ fun EpisodeDetailScreen(
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val minSize = when {
-            maxWidth < 600.dp -> 170.dp
+            maxWidth < 380.dp -> 140.dp
             maxWidth < 840.dp -> 220.dp
             else -> 280.dp
         }

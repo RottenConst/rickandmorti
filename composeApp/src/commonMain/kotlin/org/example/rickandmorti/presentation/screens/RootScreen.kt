@@ -15,6 +15,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.twotone.Home
+import androidx.compose.material.icons.twotone.Map
+import androidx.compose.material.icons.twotone.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -37,10 +44,6 @@ import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import compose.icons.TablerIcons
-import compose.icons.tablericons.Home
-import compose.icons.tablericons.List
-import compose.icons.tablericons.Map
 import org.example.rickandmorti.presentation.navigation.RootComponent
 import org.example.rickandmorti.presentation.screens.items.CharacterDetailsTopBar
 
@@ -181,9 +184,9 @@ private fun CustomBottomBar(
     ) {
         tabs.forEach { tab ->
             val icon = when (tab) {
-                RootComponent.Tab.CHARACTERS -> TablerIcons.Home
-                RootComponent.Tab.EPISODES -> TablerIcons.List
-                RootComponent.Tab.LOCATIONS -> TablerIcons.Map
+                RootComponent.Tab.CHARACTERS -> if (tab == selectedTab) Icons.Filled.Home else Icons.TwoTone.Home
+                RootComponent.Tab.EPISODES -> if (tab == selectedTab) Icons.Filled.VideoLibrary else Icons.TwoTone.VideoLibrary
+                RootComponent.Tab.LOCATIONS -> if (tab == selectedTab) Icons.Filled.Map else Icons.TwoTone.Map
             }
 
             var isHovered by remember { mutableStateOf(false) }

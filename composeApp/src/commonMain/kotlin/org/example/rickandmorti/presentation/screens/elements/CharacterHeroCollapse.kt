@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,9 +17,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import org.example.rickandmorti.domain.model.Character
+import org.example.rickandmorti.domain.model.LocationInfo
+import org.example.rickandmorti.domain.model.Origin
 
 @Composable
 fun CharacterHeroCollapse(
@@ -71,5 +75,32 @@ fun CharacterHeroCollapse(
                 InfoChip(state.gender)
             }
         }
+    }
+}
+
+
+@Preview(name = "Character Hero - Rick")
+@Composable
+private fun CharacterHeroCollapsePreviewRick() {
+    Box(
+        modifier = Modifier.wrapContentSize()
+    ) {
+        CharacterHeroCollapse(
+            state = Character(
+                id = 1,
+                name = "Rick Sanchez",
+                status = "Alive",
+                species = "Human",
+                type = "",
+                gender = "Male",
+                origin = Origin(name = "Earth (C-137)", url = ""),
+                location = LocationInfo(name = "Earth (C-137)", url = ""),
+                image = "https://rickandmortyapi.com/api/character/avatar/1.jpeg",
+                episode = listOf(),
+                url = "https://rickandmortyapi.com/api/character/1",
+                created = ""
+            ),
+            gridState = LazyGridState()
+        )
     }
 }

@@ -94,7 +94,7 @@ fun EpisodeListScreen(
 
     BoxWithConstraints {
         val minSize = when {
-            maxWidth < 600.dp -> 170.dp
+            maxWidth < 380.dp -> 140.dp
             maxWidth < 840.dp -> 220.dp
             else -> 280.dp
         }
@@ -138,7 +138,7 @@ fun EpisodeListScreen(
                 }
 
                 shuffledCharacters.forEach { char ->
-                    Logger.log("Episode ${episode.id} Random Character ${char}")
+                    Logger.log("Episode ${episode.id} Random Character $char")
                 }
 
                 ItemEpisode(

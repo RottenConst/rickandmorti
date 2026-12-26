@@ -38,7 +38,7 @@ fun CharacterDetailScreen(
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val minSize = when {
-            maxWidth < 600.dp -> 170.dp
+            maxWidth < 380.dp -> 140.dp
             maxWidth < 840.dp -> 220.dp
             else -> 280.dp
         }
@@ -54,7 +54,7 @@ fun CharacterDetailScreen(
             ),
         ) {
             item(span = { GridItemSpan(maxLineSpan)} ) {
-                CharacterHeroCollapse(state = character, gridState = gridState,)
+                CharacterHeroCollapse(state = character, gridState = gridState)
             }
             item(span = { GridItemSpan(maxLineSpan) }) {
                 CharacterInfoSection(state = character)

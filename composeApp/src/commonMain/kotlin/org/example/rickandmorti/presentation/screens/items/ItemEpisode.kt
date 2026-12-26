@@ -17,6 +17,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -35,8 +38,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import compose.icons.TablerIcons
-import compose.icons.tablericons.Heart
 import org.example.rickandmorti.domain.model.Episode
 import org.example.rickandmorti.presentation.screens.elements.EpisodeHeroCollage
 import org.example.rickandmorti.util.episodeGetSeasonColor
@@ -111,7 +112,10 @@ fun ItemEpisode(
                     ) {
 
                         Icon(
-                            imageVector = TablerIcons.Heart,
+                            imageVector = if (isFavorite)
+                                Icons.Filled.Favorite
+                            else
+                                Icons.Filled.FavoriteBorder,
                             contentDescription = null,
                             tint = if (isFavorite)
                                 seasonColor

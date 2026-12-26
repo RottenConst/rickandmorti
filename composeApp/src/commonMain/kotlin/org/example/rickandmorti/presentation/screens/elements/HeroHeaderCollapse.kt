@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
@@ -165,4 +167,17 @@ private fun HeroGradient() {
             .fillMaxSize()
             .background(gradient)
     )
+}
+
+@Preview(name = "Hero Header")
+@Composable
+private fun HeroHeaderCollapsePreviewExpanded() {
+    Box(
+        modifier = Modifier.wrapContentSize()
+    ) {
+        HeroHeaderCollapse(
+            gridState = LazyGridState(),
+            characterCount = 826
+        )
+    }
 }
