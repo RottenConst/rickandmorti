@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,7 +39,7 @@ import rickandmorti.composeapp.generated.resources.rick_and_morty_logo
 
 @Composable
 fun HeroHeaderCollapse(
-    gridState: LazyGridState,
+    gridState: LazyStaggeredGridState,
     characterCount: Int,
     modifier: Modifier = Modifier
 ) {
@@ -176,7 +176,7 @@ private fun HeroHeaderCollapsePreviewExpanded() {
         modifier = Modifier.wrapContentSize()
     ) {
         HeroHeaderCollapse(
-            gridState = LazyGridState(),
+            gridState = LazyStaggeredGridState(),
             characterCount = 826
         )
     }

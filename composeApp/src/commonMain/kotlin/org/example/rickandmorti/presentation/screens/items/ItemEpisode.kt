@@ -98,14 +98,16 @@ fun ItemEpisode(
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     Text(
                         text = episode.air_date,
+                        maxLines = 1,
                         color = Color(0xFFB0BEC5),
-                        style = MaterialTheme.typography.bodySmall
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.weight(1f)
                     )
 
-                    Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.width(8.dp))
 
                     IconButton(
                         onClick = { onToggleFavorite(episode) }
@@ -221,7 +223,7 @@ private fun ItemEpisodePreview() {
     val sampleEpisode = Episode(
         id = 1,
         name = "The Planet",
-        air_date = "January 31, 2027",
+        air_date = "September 31, 2027",
         episode = "S01E01",
         characters = emptyList(),
         url = "https://rickandmortiassets.example/thumb.jpg",
@@ -234,7 +236,7 @@ private fun ItemEpisodePreview() {
         onToggleFavorite = {},
         onClick = {},
         characters = listOf("https://rickandmortyapi.com/api/character/1",  "https://rickandmortyapi.com/api/character/2",  "https://rickandmortyapi.com/api/character/1", "https://rickandmortyapi.com/api/character/2"),
-        modifier = Modifier.width(300.dp)
+        modifier = Modifier.width(140.dp)
     )
 }
 

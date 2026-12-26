@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -38,7 +39,7 @@ import org.example.rickandmorti.util.episodeGetSeasonColor
 fun EpisodeHeroSection(
     episode: Episode,
     characters: List<String>,
-    gridState: LazyGridState,
+    gridState: LazyStaggeredGridState,
     onClick: () -> Unit
 ) {
 
@@ -94,6 +95,7 @@ fun EpisodeHeroSection(
                 style = MaterialTheme
                     .typography
                     .headlineMedium,
+                textAlign = TextAlign.Center,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -184,7 +186,7 @@ private fun EpisodeHeroSectionPreview() {
                 created = "2023-01-01"
             ),
             characters = listOf("1", "2", "3", "4", "5"),
-            gridState = LazyGridState(),
+            gridState = LazyStaggeredGridState(),
             onClick = {}
         )
     }

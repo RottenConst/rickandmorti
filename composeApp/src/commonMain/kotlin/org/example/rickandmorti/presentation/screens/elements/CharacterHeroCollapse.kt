@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +27,7 @@ import org.example.rickandmorti.domain.model.Origin
 @Composable
 fun CharacterHeroCollapse(
     state: Character,
-    gridState: LazyGridState,
+    gridState: LazyStaggeredGridState,
 ) {
     val collapseProgress = rememberCollapseProgress(gridState)
     val height = lerp(280.dp, 80.dp, collapseProgress)
@@ -100,7 +100,7 @@ private fun CharacterHeroCollapsePreviewRick() {
                 url = "https://rickandmortyapi.com/api/character/1",
                 created = ""
             ),
-            gridState = LazyGridState()
+            gridState = LazyStaggeredGridState()
         )
     }
 }

@@ -29,8 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import compose.icons.TablerIcons
-import compose.icons.tablericons.Heart
 import org.example.rickandmorti.domain.model.Character
 import org.example.rickandmorti.domain.model.LocationInfo
 import org.example.rickandmorti.domain.model.Origin
@@ -97,9 +95,25 @@ fun ItemCharacter(
                         color = Color.White
                     )
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StatusChip(status = character.status, textStyle = MaterialTheme.typography.labelSmall)
-                        InfoChip(character.species)
+                    if (character.status.length <= 6 && character.species.length <= 6) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            StatusChip(
+                                status = character.status,
+                                textStyle = MaterialTheme.typography.labelSmall
+                            )
+                            InfoChip(character.species)
+                        }
+                    } else {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            StatusChip(
+                                status = character.status,
+                                textStyle = MaterialTheme.typography.labelSmall
+                            )
+                            InfoChip(character.species)
+                        }
                     }
                 }
 
@@ -127,7 +141,7 @@ private val sampleCharacterDead = Character(
     id = 2,
     name = "Morty Smith",
     status = "Dead",
-    species = "Human",
+    species = "Humanoidical CREATEsdasdasd",
     type = "",
     gender = "Male",
     origin = Origin("Earth (C-137)", ""),

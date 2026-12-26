@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,12 +33,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import org.example.rickandmorti.presentation.navigation.CharacterListComponent
-import org.example.rickandmorti.presentation.screens.items.CharacterFilter
-import org.example.rickandmorti.presentation.screens.items.CharacterFilters
 import org.example.rickandmorti.presentation.screens.elements.HeroHeaderCollapse
-import org.example.rickandmorti.presentation.screens.items.ItemCharacter
 import org.example.rickandmorti.presentation.screens.elements.PortalIndicator
 import org.example.rickandmorti.presentation.screens.elements.SearchPortalBar
+import org.example.rickandmorti.presentation.screens.items.CharacterFilter
+import org.example.rickandmorti.presentation.screens.items.CharacterFilters
+import org.example.rickandmorti.presentation.screens.items.ItemCharacter
 import org.example.rickandmorti.util.Logger
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -54,7 +54,7 @@ fun CharacterListScreen(
     val favorites by component.favorites.collectAsState(initial = emptySet())
     val hasMorePages by component.hasMorePages.subscribeAsState()
 
-    val listState = rememberLazyGridState()
+    val listState = rememberLazyStaggeredGridState()
     var loadingMore by remember { mutableStateOf(false) }
 
     var selectedFilter by remember {
@@ -94,37 +94,38 @@ fun CharacterListScreen(
 
         BoxWithConstraints {
             val minSize = when {
-                maxWidth < 380.dp -> 140.dp
+                maxWidth < 380.dp -> 150.dp
+                maxWidth < 600.dp -> 170.dp
                 maxWidth < 840.dp -> 220.dp
                 else -> 280.dp
             }
 
-            LazyVerticalGrid(
+            LazyVerticalStaggeredGrid(
                 state = listState,
-                columns = GridCells.Adaptive(minSize = minSize),
+                columns = StaggeredGridCells.Adaptive(minSize = minSize),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                verticalItemSpacing = 16.dp,
                 contentPadding = PaddingValues(
                     start = 16.dp,
                     end = 16.dp,
                     bottom = 96.dp
                 ),
             ) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
+                item(span = StaggeredGridItemSpan.FullLine) {
                     HeroHeaderCollapse(
                         gridState = listState,
                         state.size
                     )
                 }
 
-                item(span = { GridItemSpan(maxLineSpan) }) {
+                item(span = StaggeredGridItemSpan.FullLine) {
                     SearchPortalBar(
                         query = query,
                         onQueryChange = { query = it}
                     )
                 }
 
-                item(span = { GridItemSpan(maxLineSpan)}) {
+                item(span = StaggeredGridItemSpan.FullLine) {
                     CharacterFilters(
                         selected = selectedFilter,
                         onSelected = { selectedFilter = it }
