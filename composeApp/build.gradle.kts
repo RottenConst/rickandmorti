@@ -1,6 +1,5 @@
 import com.android.build.api.dsl.ApplicationExtension
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
@@ -8,7 +7,6 @@ plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
-    alias(libs.plugins.composeHotReload)
     alias(libs.plugins.kotlinserialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.room3)
@@ -38,7 +36,6 @@ kotlin {
         binaries.executable()
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         // Replace deprecated 'moduleName' with 'outputModuleName'
         outputModuleName.set("composeApp")
@@ -57,7 +54,7 @@ kotlin {
     }
 
     sourceSets {
-        val roomMain by creating {
+        val roomMain = create("roomMain") {
             dependsOn(commonMain.get())
             dependencies {
                 implementation(libs.room3.runtime)
@@ -84,6 +81,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.simple.icons)
             implementation(libs.tabler.icons)
+            implementation(libs.material.icons)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.androidx.lifecycle.viewmodel)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
@@ -111,7 +109,6 @@ kotlin {
             implementation(libs.koin.test)
         }
         jvmMain.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation(libs.ktor.client.java)
             implementation(libs.slf4j.simple)
@@ -139,11 +136,14 @@ kotlin {
 
 extensions.configure<ApplicationExtension> {
     namespace = "org.example.rickandmorti"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "org.example.rickandmorti"
         minSdk = libs.versions.android.minSdk.get().toInt()
+        //noinspection OldTargetApi
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
